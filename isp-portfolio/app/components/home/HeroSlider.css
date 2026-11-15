@@ -111,7 +111,7 @@
 @media (max-width: 899px) {
   .hero-slide__inner {
     position: relative;
-    align-content: center;
+    align-content: start; /* teks di atas; ilustrasi latar di kanan bawah */
     gap: 1.5rem;
     padding-block: calc(var(--header-h) + 1.25rem) 5rem;
   }

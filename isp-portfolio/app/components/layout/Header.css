@@ -179,7 +179,9 @@
 
 /* Ponsel: hanya logo (lebih kecil) + hamburger; "Daftar" ada di dalam menu ponsel */
 @media (max-width: 767px) {
-  .site-header__cta {
+  /* Selektor 2 kelas: harus mengalahkan .btn { display: inline-flex } dari Button.css,
+     yang di build produksi dimuat setelah Header.css (urutan berbeda dari dev). */
+  .site-header__actions .site-header__cta {
     display: none;
   }
 
