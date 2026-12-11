@@ -1,4 +1,12 @@
+/* Kotak kata: lebarnya diatur AnimatedWord.tsx dan bergeser mulus antar-kata */
 .animated-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animated-word__text {
   display: inline-block;
   background: var(--gradient-primary);
   -webkit-background-clip: text;
@@ -6,11 +14,26 @@
   color: transparent;
 }
 
-.animated-word.is-entering {
+/* Pengukur lebar semua kata: font sama, tak terlihat, tak memengaruhi tata letak */
+.animated-word__measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.animated-word__measure > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.animated-word__text.is-entering {
   animation: wordIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animated-word.is-leaving {
+.animated-word__text.is-leaving {
   animation: wordOut 0.4s ease both;
 }
 
@@ -25,8 +48,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animated-word.is-entering,
-  .animated-word.is-leaving {
+  .animated-word {
+    transition: none;
+  }
+
+  .animated-word__text.is-entering,
+  .animated-word__text.is-leaving {
     animation: none;
   }
 }
