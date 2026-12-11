@@ -7,6 +7,7 @@ import { PackageCard } from '../components/PackageCard'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
+import { SwipeDots } from '../components/SwipeDots'
 import { features } from '../content/features'
 import { categories, packages } from '../content/packages'
 import { site } from '../content/site'
@@ -46,14 +47,15 @@ export default function Layanan() {
         title="Paket JaberNITE untuk Rumah"
         description={home.description}
       >
-        <Reveal className="package-grid">
-          {/* Empat paket muncul bersamaan */}
+        {/* Empat paket muncul bersamaan; di ponsel jadi baris geser, "Most Popular" pertama */}
+        <Reveal className="grid package-grid swipe-row">
           {homePackages.map((p) => (
-            <div key={p.slug} {...reveal('focus-in')}>
+            <div key={p.slug} {...reveal('focus-in', 0, p.badge === 'Most Popular' ? 'swipe-row__lead' : undefined)}>
               <PackageCard pkg={p} />
             </div>
           ))}
         </Reveal>
+        <SwipeDots count={homePackages.length} label="Paket" />
       </Section>
 
       {/* Internet Bisnis — nuansa JaberNITE HOME (biru); anchor dari mega menu */}
