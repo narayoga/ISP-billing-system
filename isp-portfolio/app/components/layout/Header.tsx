@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { Link, NavLink, useLocation, useMatches } from 'react-router'
 import { mainNav } from '../../content/navigation'
 import { site } from '../../content/site'
@@ -193,9 +193,9 @@ export function Header() {
       <div id="mobile-menu" className={`mobile-menu${mobileOpen ? ' is-open' : ''}`} inert={!mobileOpen} data-lenis-prevent>
         <nav aria-label="Menu utama (ponsel)" className="container">
           <ul className="mobile-menu__list">
-            {mainNav.map((item) =>
+            {mainNav.map((item, i) =>
               item.mega ? (
-                <li key={item.label} className={accordion === item.label ? 'is-expanded' : undefined}>
+                <li key={item.label} className={accordion === item.label ? 'is-expanded' : undefined} style={{ '--i': i } as CSSProperties}>
                   <button
                     type="button"
                     className="mobile-menu__link"
@@ -218,7 +218,7 @@ export function Header() {
                   </div>
                 </li>
               ) : (
-                <li key={item.label}>
+                <li key={item.label} style={{ '--i': i } as CSSProperties}>
                   <NavLink to={item.to} end={item.to === '/'} className="mobile-menu__link" onClick={closeAll}>
                     {item.label}
                   </NavLink>
@@ -226,7 +226,7 @@ export function Header() {
               ),
             )}
           </ul>
-          <div className="mobile-menu__actions">
+          <div className="mobile-menu__actions" style={{ '--i': mainNav.length } as CSSProperties}>
             <Button href="/daftar">Daftar Berlangganan</Button>
             <Button variant="whatsapp" icon="whatsapp" href={waLink('WEB-WIDGET')}>
               Chat WhatsApp
