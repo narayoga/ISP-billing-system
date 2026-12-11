@@ -129,4 +129,14 @@
   .coverage-areas__map .map-view__canvas {
     height: 22rem;
   }
+
+  /* Ponsel/tablet: daftar tampil penuh dan ikut scroll halaman. Sebagai kotak scroll
+     kecil + overscroll-behavior: contain (dari lenis.css untuk [data-lenis-prevent]),
+     swipe di atasnya tidak menggerakkan apa pun. Selektor 3 bagian agar menang dari
+     aturan lenis.css apa pun urutan muat CSS di build produksi. */
+  .coverage-areas .coverage-areas__list[data-lenis-prevent] {
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+  }
 }

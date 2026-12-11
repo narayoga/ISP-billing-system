@@ -15,6 +15,14 @@
   z-index: 0;
 }
 
+/* lenis.css memberi [data-lenis-prevent] overscroll-behavior: contain; di kanvas peta
+   (overflow hidden) itu membuat swipe satu jari di ponsel tidak menggulir halaman.
+   Roda mouse tetap dipakai Leaflet untuk zoom (ia sendiri mencegah scroll halaman).
+   Selektor 3 bagian agar menang dari lenis.css apa pun urutan muat CSS. */
+.map-view .map-view__canvas[data-lenis-prevent] {
+  overscroll-behavior: auto;
+}
+
 /* Pin brand: lingkaran bergradien Jagonet + ekor, dari CSS */
 .map-pin span {
   position: relative;
