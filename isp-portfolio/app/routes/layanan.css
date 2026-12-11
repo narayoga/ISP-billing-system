@@ -208,19 +208,11 @@
 }
 
 /* ── Section lini produk (tema LITE / HOME dari app.css) ──
-   Latar diberi rona tipis warna lininya, dengan garis gradien di tepi atas,
-   agar dua section terasa sebagai dua lini produk berbeda. */
+   Latar diberi rona tipis warna lininya agar dua section terasa sebagai dua
+   lini produk berbeda. */
 .product-section {
   position: relative;
   background: linear-gradient(180deg, rgb(var(--color-primary-rgb) / 0.07) 0%, rgb(var(--color-primary-rgb) / 0.02) 55%, transparent 100%);
-}
-
-.product-section::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: var(--gradient-primary);
 }
 
 /* Sub-judul tema tampil sebagai kapsul bergradien */
