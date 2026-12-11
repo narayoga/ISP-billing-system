@@ -19,9 +19,9 @@ const LINES = 5
  *
  * Hiasan: "pulsa cahaya serat optik" — garis tipis vertikal tempat kilatan
  * bercahaya jatuh; tiap kali melewati garis rambut di bawah menu, simpul di
- * persilangannya menyala (motif jaring simpul footer & logo Hex Rise). Efek tirai:
- * tepi bawah lurus saat diam, lalu melengkung membentuk U mengikuti scroll (sisi
- * naik lebih dulu), sementara teks naik lebih lambat dan memudar.
+ * persilangannya menyala (motif jaring simpul footer & logo Hex Rise). Efek tirai
+ * (hanya ≥768px): tepi bawah lurus saat diam, lalu melengkung membentuk U mengikuti
+ * scroll (sisi naik lebih dulu), sementara teks naik lebih lambat dan memudar.
  */
 export function PageHeader({ title, description, crumb = title }: Props) {
   const ref = useRef<HTMLElement>(null)
@@ -66,51 +66,74 @@ export function PageHeader({ title, description, crumb = title }: Props) {
   )
 }
 
+/** Efek tirai hanya di layar ≥768px; di ponsel header diam (tanpa lengkungan & parallax teks). */
+const CURTAIN_MEDIA = '(min-width: 768px) and (prefers-reduced-motion: no-preference)'
+
+const CURTAIN_PROPS = ['--curtain-depth', '--curtain-shift', '--curtain-progress']
+
 /**
  * Efek tirai: kemajuan scroll melewati tinggi header (0 → 1) diterjemahkan ke
  * kedalaman lengkungan dan geser/pudar teks lewat CSS variable. Lenis menggulir
  * window per frame, jadi event scroll biasa sudah sinkron dengan smooth scroll.
+ * Dipasang/dilepas mengikuti CURTAIN_MEDIA (mis. tablet diputar).
  */
 function useCurtain(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!el) return
+    const media = window.matchMedia(CURTAIN_MEDIA)
+    let teardown: (() => void) | undefined
 
-    // Warna tirai = warna teratas section berikutnya, agar lengkungan menyatu dengan konten di bawahnya.
-    const next = el.nextElementSibling
-    el.style.setProperty('--curtain-fill', topColorOf(next))
-    // Garis aksen di tepi atas section berikutnya (mis. /layanan) diambil alih tirai
-    // agar ikut melengkung, bukan tertinggal lurus di bawah kubah.
-    const edge = accentOf(next)
-    if (edge) {
-      el.classList.add('has-curtain-edge')
-      el.style.setProperty('--curtain-edge-from', edge[0])
-      el.style.setProperty('--curtain-edge-to', edge[1])
+    const setup = () => {
+      // Warna tirai = warna teratas section berikutnya, agar lengkungan menyatu dengan konten di bawahnya.
+      const next = el.nextElementSibling
+      el.style.setProperty('--curtain-fill', topColorOf(next))
+      // Garis aksen di tepi atas section berikutnya (mis. /layanan) diambil alih tirai
+      // agar ikut melengkung, bukan tertinggal lurus di bawah kubah.
+      const edge = accentOf(next)
+      if (edge) {
+        el.classList.add('has-curtain-edge')
+        el.style.setProperty('--curtain-edge-from', edge[0])
+        el.style.setProperty('--curtain-edge-to', edge[1])
+      }
+
+      let frame = 0
+      const update = () => {
+        frame = 0
+        const height = el.offsetHeight
+        const scrolled = Math.min(Math.max(window.scrollY, 0), height)
+        const progress = scrolled / height
+        const eased = 1 - (1 - progress) ** 2 // cepat di awal, melambat di akhir
+        el.style.setProperty('--curtain-depth', `${(eased * height * 0.55).toFixed(1)}px`)
+        el.style.setProperty('--curtain-shift', `${(scrolled * 0.35).toFixed(1)}px`)
+        el.style.setProperty('--curtain-progress', progress.toFixed(3))
+      }
+      const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(update)
+      }
+
+      update()
+      window.addEventListener('scroll', schedule, { passive: true })
+      window.addEventListener('resize', schedule)
+      return () => {
+        cancelAnimationFrame(frame)
+        window.removeEventListener('scroll', schedule)
+        window.removeEventListener('resize', schedule)
+        el.classList.remove('has-curtain-edge')
+        CURTAIN_PROPS.forEach((p) => el.style.removeProperty(p))
+      }
     }
 
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const height = el.offsetHeight
-      const scrolled = Math.min(Math.max(window.scrollY, 0), height)
-      const progress = scrolled / height
-      const eased = 1 - (1 - progress) ** 2 // cepat di awal, melambat di akhir
-      el.style.setProperty('--curtain-depth', `${(eased * height * 0.55).toFixed(1)}px`)
-      el.style.setProperty('--curtain-shift', `${(scrolled * 0.35).toFixed(1)}px`)
-      el.style.setProperty('--curtain-progress', progress.toFixed(3))
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+    const sync = () => {
+      teardown?.()
+      teardown = media.matches ? setup() : undefined
     }
 
-    update()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
+    sync()
+    media.addEventListener('change', sync)
     return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-      el.classList.remove('has-curtain-edge')
+      media.removeEventListener('change', sync)
+      teardown?.()
     }
   }, [ref])
 }
