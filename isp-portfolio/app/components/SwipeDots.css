@@ -1,0 +1,84 @@
+/* ── Baris geser horizontal (ponsel) ──────────────────────────────────
+   Kartu ±85% lebar layar, kartu berikutnya mengintip; scroll-snap bawaan.
+   Selektor .grid.swipe-row (2 kelas) agar menang dari .grid--N di app.css
+   apa pun urutan muat CSS di build produksi. */
+@media (max-width: 639px) {
+  .grid.swipe-row {
+    position: relative; /* acuan offsetLeft untuk SwipeDots */
+    display: flex;
+    gap: 0.875rem;
+    margin-inline: -1rem; /* menembus padding .container sampai tepi layar */
+    padding: 1.25rem 1rem 1.5rem; /* ruang badge kartu (atas) & bayangan (bawah) */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+
+  .grid.swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grid.swipe-row > * {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+
+  /* Item unggulan tampil pertama di ponsel */
+  .grid.swipe-row > .swipe-row__lead {
+    order: -1;
+  }
+}
+
+/* ── Titik posisi ── */
+.swipe-dots {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .swipe-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+}
+
+/* Area sentuh 24px, titik yang terlihat lebih kecil */
+.swipe-dots button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.swipe-dots button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--color-primary-rgb) / 0.25);
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.swipe-dots button[aria-current='true']::before {
+  width: 22px;
+  background: var(--color-primary);
+}
+
+.swipe-dots button:focus-visible {
+  border-radius: var(--radius-pill);
+  outline: 2px solid var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-dots button::before {
+    transition: none;
+  }
+}

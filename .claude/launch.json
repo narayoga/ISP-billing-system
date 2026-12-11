@@ -22,6 +22,19 @@
         "preview:cf"
       ],
       "port": 4175
+    },
+    {
+      "name": "isp-portfolio-lan",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "isp-portfolio",
+        "run",
+        "dev",
+        "--",
+        "--host"
+      ],
+      "port": 5174
     }
   ]
 }

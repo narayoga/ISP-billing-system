@@ -12,6 +12,7 @@ import { PackageCard } from '../components/PackageCard'
 import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
 import { SmoothImg } from '../components/SmoothImg'
+import { SwipeDots } from '../components/SwipeDots'
 import { faq } from '../content/faq'
 import { features } from '../content/features'
 import { categoryImages, headlineWords, heroSlides, partners, steps } from '../content/home'
@@ -86,7 +87,7 @@ export default function Home() {
         }
         description="Infrastruktur dan dukungan Jagonet, kini lebih dekat dengan Anda."
       >
-        <Reveal className="grid grid--4">
+        <Reveal className="grid grid--4 feature-grid">
           {features.map((f) => (
             <div key={f.title} {...reveal('fade-in')}>
               <FeatureCard feature={f} />
@@ -118,13 +119,15 @@ export default function Home() {
         title="Kami Transparan Masalah Harga"
         description="Semua paket unlimited tanpa FUP dengan kecepatan upload sama dengan download."
       >
-        <Reveal className="grid grid--3">
+        {/* Ponsel: baris geser horizontal, paket "Most Popular" tampil pertama */}
+        <Reveal className="grid grid--3 swipe-row">
           {featured.map((p) => (
-            <div key={p.slug} {...reveal('rise')}>
+            <div key={p.slug} {...reveal('rise', 0, p.badge === 'Most Popular' ? 'swipe-row__lead' : undefined)}>
               <PackageCard pkg={p} />
             </div>
           ))}
         </Reveal>
+        <SwipeDots count={featured.length} label="Paket" />
         <div className="home-center">
           <Button href="/layanan" variant="secondary" iconRight="arrow-right">
             Lihat Semua Paket
