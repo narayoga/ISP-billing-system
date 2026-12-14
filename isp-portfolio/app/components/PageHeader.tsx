@@ -9,17 +9,18 @@ type Props = {
   crumb?: string | null
 }
 
-/** Jumlah cincin sinyal; jedanya diatur di PageHeader.css */
-const RINGS = 3
+/** Jumlah gelombang sinyal; jedanya diatur di PageHeader.css */
+const WAVES = 3
 
 /**
  * Pita judul halaman dalam (padanan "page title area" Jagonet). Latar gelap
  * agar header transparan berlogo putih terbaca; teks masuk berurutan seperti
  * teks hero CMS-portfolio (animasi CSS, tidak menunggu JavaScript).
  *
- * Hiasan: "sinyal" — cincin magenta tipis memancar dari pusat cahaya magenta di
- * pojok kanan atas lalu memudar, seperti sinyal Wi-Fi/ping. Parallax (hanya
- * ≥768px): teks naik lebih lambat dari scroll lalu memudar.
+ * Hiasan: "sinyal" — gelombang cahaya magenta berbentuk elips yang sama dengan
+ * cahaya magenta di pojok kanan atas, memancar dari pusatnya dan habis di tepinya,
+ * seperti sinyal Wi-Fi/ping. Parallax (hanya ≥768px): teks naik lebih lambat dari
+ * scroll lalu memudar.
  */
 export function PageHeader({ title, description, crumb = title }: Props) {
   const ref = useRef<HTMLElement>(null)
@@ -28,7 +29,7 @@ export function PageHeader({ title, description, crumb = title }: Props) {
   return (
     <section ref={ref} className="page-header">
       <div className="page-header__signal" aria-hidden="true">
-        {Array.from({ length: RINGS }, (_, i) => (
+        {Array.from({ length: WAVES }, (_, i) => (
           <span key={i} />
         ))}
       </div>
