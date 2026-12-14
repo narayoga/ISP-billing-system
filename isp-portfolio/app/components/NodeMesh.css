@@ -1,0 +1,75 @@
+/* Jaring simpul di latar page header: menutup seluruh header, tetapi memudar
+   ke arah kiri (mask) sehingga hanya terlihat jelas di kanan, dekat cahaya magenta. */
+.node-mesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.15) 30%, rgb(0 0 0 / 0.6) 60%, #000 90%);
+  mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.15) 30%, rgb(0 0 0 / 0.6) 60%, #000 90%);
+}
+
+.node-mesh__edges {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.1);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Pulsa: garis pendek magenta yang merambat sepanjang jalur (pathLength = 100) */
+.node-mesh__relay {
+  fill: none;
+  stroke: #f05a95;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 8 200;
+  stroke-dashoffset: 8;
+  animation: nodeMeshRelay 6s linear var(--delay, 0s) infinite;
+}
+
+@keyframes nodeMeshRelay {
+  0% {
+    stroke-dashoffset: 8;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+.node-mesh__node {
+  fill: #fff;
+  opacity: 0.3;
+}
+
+/* Menyala magenta saat pulsa tiba (jeda dihitung di NodeMesh.tsx), lalu kembali redup */
+.node-mesh__node--relay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodeMeshFlash 6s ease-out var(--delay, 0s) infinite;
+}
+
+@keyframes nodeMeshFlash {
+  0% {
+    fill: #f05a95;
+    opacity: 1;
+    transform: scale(1.8);
+  }
+  18%,
+  100% {
+    fill: #fff;
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-mesh__relay {
+    display: none;
+  }
+
+  .node-mesh__node--relay {
+    animation: none;
+  }
+}

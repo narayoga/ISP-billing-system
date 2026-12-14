@@ -19,59 +19,6 @@
   opacity: calc(1 - var(--parallax-progress, 0) * 1.4);
 }
 
-/* ── Sinyal: gelombang cahaya magenta mengikuti bentuk cahaya pojok kanan atas ──
-   Cahaya magenta di latar adalah ELIPS radial-gradient(60% 120% at 100% 0%) yang
-   memudar habis pada 60% jari-jarinya, yaitu 36% lebar × 72% tinggi header.
-   Tiap gelombang adalah elips dengan proporsi & pusat yang sama (pojok kanan atas),
-   berupa pita cahaya lembut (bukan garis tegas), membesar dari pusat lalu habis
-   tepat di tepi cahaya. Hanya transform & opacity — ringan. */
-.page-header__signal {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.page-header__signal span {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 72%; /* 2 × 36% lebar: jari-jari horizontal tepi cahaya */
-  height: 144%; /* 2 × 72% tinggi: jari-jari vertikal tepi cahaya */
-  border-radius: 50%;
-  /* Pita lembut di dekat tepi elips (closest-side = elips seukuran kotak) */
-  background: radial-gradient(
-    closest-side,
-    rgb(240 90 149 / 0) 62%,
-    rgb(240 90 149 / 0.5) 84%,
-    rgb(240 90 149 / 0) 100%
-  );
-  opacity: 0;
-  transform: translate(50%, -50%) scale(0.1); /* pusat kotak = pojok kanan atas */
-  animation: pageHeaderSignal 4.5s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
-}
-
-.page-header__signal span:nth-child(2) {
-  animation-delay: 1.5s;
-}
-
-.page-header__signal span:nth-child(3) {
-  animation-delay: 3s;
-}
-
-@keyframes pageHeaderSignal {
-  0% {
-    opacity: 0;
-    transform: translate(50%, -50%) scale(0.1);
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(50%, -50%) scale(1);
-  }
-}
-
 .page-header__crumbs ol {
   display: flex;
   flex-wrap: wrap;
@@ -144,7 +91,4 @@
     animation: none;
   }
 
-  .page-header__signal {
-    display: none;
-  }
 }
